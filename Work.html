@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Website</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Supermercado+One&display=swap" rel="stylesheet">
+
+    <style>
+    
+html {
+    font-family: "Supermercado One", sans-serif;
+    background-image: url('Images/Grass background.jpg');
+    background-size: cover;
+    background-color: rgb(255, 249, 227);
+    background-size: cover;
+    font-size: 30px;
+}
+
+header{
+    border: 10px double rgb(95, 7, 28);
+    background-image: url('Images/Pinboard texture.jpg'); 
+    background-size: stretch;
+    background-color: rgb(255, 195, 152);
+    border-top: none;
+    border-bottom: none;
+    height: 50px;
+    width: 600px;
+    margin: auto;
+    text-align: center;
+    font-size: 40px;
+    position: relative;
+    top: 20px;
+    margin-bottom: 50px;
+}
+/* Update your CSS to this */
+.parent {
+    /* 1. Remove display: flex; it conflicts with grid */
+    display: grid;
+    
+    /* 2. Set a responsive width instead of a fixed 2100px */
+    position: relative;
+    border-radius: 50px;
+    box-shadow: 10px 10px 10px 20px rgba(132, 5, 35, 0.171);
+    max-width: 1200px; /* Adjust this to your preference */
+    width: 100%;        /* Allows it to shrink on smaller screens */
+    margin: 0 auto;    /* This is what actually centers the element */
+    min-height: 1000px;
+    align-content: start;
+    
+    /* 3. Grid setup */
+    grid-template-rows: auto auto auto auto;
+    gap: 20px;         /* Increased gap for better spacing */
+    padding: 20px;
+    
+    /* 4. Background setup */
+    background-image: url('Images/Picnic blanket pattern.jpg');
+    /* Optional: Ensure the background covers the area nicely */
+    background-size: cover; 
+}
+
+.Pinboard_top {
+    grid-column: 1 / 3; /* Spans columns 1 and 2 */
+    direction: rtl;
+    display:block;
+    grid-row: 1 / 3;    /* Spans 2 rows */
+    border: 5px solid azure;
+    box-shadow: -10px 10px 10px rgb(81, 5, 5);
+    border-radius: 15px 15px 15px 15px;
+    background-image: url('Images/Pinboard texture.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 300px;
+    width: min(100%, 800px);
+    overflow-y: scroll;
+}
+
+.LinearP {
+    grid-column: 3 / 5; /* Spans columns 3 and 4 */
+    grid-row: 1 /6;    /* Spans 5 rows, making it the tall right-side box */
+
+    background-image: url('Images/Paper in lines.jpg');
+    border-radius: 15px;
+    box-shadow: -10px 10px 16px rgb(178, 142, 106);
+    background-repeat: repeat-y;
+    background-position: center top;
+    background-size: 100% 110%;
+    height: 800px;
+    width: 100%, 100%;
+    display: block;       /* Must be block for floats to work */
+    overflow-y: auto;     /* Enables scroll */
+    position: relative;
+    padding: 20px;
+    margin-bottom: -10px;
+}
+
+.Pinboard_Bottom {
+    grid-column: 1 / 3;
+    grid-row: 3 / 4; /* Positioned right below box 1 */
+    background-image: url('Images/Pinboard texture.jpg');
+    border: 5px solid azure;
+    overflow-y: scroll;
+    box-shadow: -10px 10px 10px rgb(81, 5, 5);
+    border-radius: 15px 15px 15px 15px;
+    background-repeat: no-repeat;
+    background-size: cover;
+    height:100px;
+    width: min(100%, 800px);
+}
+
+.BurntP {
+    direction: rtl;
+    grid-column: 1 / 3;
+    grid-row: 4 / 5;   /* Positioned below box 3 and spans multiple rows */
+    background-image: url('Images/Old burnt paper.png');
+    background-attachment: local;
+    border-radius: 80px;
+    height: 200px;
+    width: min(100%, 700px);
+    overflow-y: auto; 
+    box-sizing: border-box;
+    background-repeat: repeat-y;
+    background-size: 100% 100%; /* width stays full, height is squashed */
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    margin-bottom:-10px;
+}  
+
+.PaperContent {
+   padding: 80px 70px; 
+    text-align: center;
+    margin: auto; /* Centers the text block vertically if it's short */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.Letter {
+        grid-column: 1 / 3;
+        grid-row: 5 / 6;   /* Positioned below box 4 and spans multiple rows */
+        height: 200px;
+        padding: 20px;
+        box-shadow: -10px 10px 16px rgb(187, 134, 134);
+        width: min(100%, 450px);
+        text-align: center;
+        align-items: center;
+        justify-content: center;
+        margin-top: 0px;
+        overflow-y: scroll;
+  --radius: 4px;
+
+  background-image: 
+    radial-gradient(
+      var(--radius),
+      transparent 98%,
+      rgb(255, 255, 255)
+    ),
+    linear-gradient(rgb(255, 255, 255) 0 0);
+  background-repeat: 
+    round, 
+    no-repeat;
+  background-position:
+    calc(var(--radius) * -1.5) calc(var(--radius) * -1.5),
+    50%;
+  background-size:
+    calc(var(--radius) * 3) calc(var(--radius) * 3),
+    calc(100% - var(--radius) * 3) calc(100% - var(--radius) * 3);
+}
+
+.Cloth {
+    grid-column: 3 / 5;
+    grid-row: 6 / 7;   
+    border-radius: 40px;
+    box-shadow: -30px 10px 100px rgb(120, 57, 43);
+    height: 200px;
+    background-image: url('Images/Vintage background.jpg');
+    padding: 20px;
+    margin-top: -10px;
+    width: min(100%, 450px);
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    overflow-y: scroll;
+}
+
+.Clock {
+ position: absolute; 
+    z-index: 999;
+    
+    left: 5%;
+    top: -50px;
+    transform: translateX(-50%) rotate(0deg); /* Adjust the values to position it correctly */
+    box-shadow: -10px 10px 16px rgb(164, 93, 60, 0.7);
+    border-radius: 100%;
+
+    width: 150px;
+    pointer-events: none; /* So you can still click the boxes under it */
+
+}
+
+.AppleStamp {
+    position: absolute; 
+    z-index: 999;
+    box-shadow: 0px 10px 30px 10px rgba(38, 2, 2, 0.476);
+    
+    left: 53%;
+    top: -9px;
+    transform: translateX(-50%) rotate(0deg); /* Adjust the values to position it correctly */
+    
+    width: 150px;
+    pointer-events: none; /* So you can still click the boxes under it */
+}
+
+.Matchboxes {
+  position: absolute;
+  box-shadow: -10px -10px 10px rgba(87, 7, 7, 0.229);
+  left: 50%;
+  top: 60%;
+  transform: translate(-50%, -50%) rotate(-50deg);
+  width: 140%; /* can be >100% so art “spills” visually while hole stays */
+  max-width: 260px;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.Vintage1FlowerTile, .SunTile, .OrangeTile, .GreenBugTile, .CyanFlowerTile, .NightMoonTile, .StarfishTile, .PinkSpiralTile, .LillyTile {
+    width: 75px;
+    box-shadow: -10px 10px 10px rgba(0, 0, 0, 0.534);
+    pointer-events: none; /* So you can still click the boxes under it */
+}
+
+.Vintage1FlowerTile {
+    position: absolute; 
+    z-index: 999;
+    
+    left: 5%;
+    top: 940px;
+    transform: translateX(-50%) rotate(0deg); /* Adjust the values to position it correctly */
+    
+}
+
+.SunTile {
+    position: absolute; 
+    z-index: 999;
+    
+    left: 12%;
+    top: 1000px;
+    transform: translateX(-50%) rotate(0deg); /* Adjust the values to position it correctly */
+    
+}
+
+.OrangeTile {
+    position: absolute; 
+    z-index: 999;
+    
+    left: 19%;
+    top: 1100px;
+    transform: translateX(-50%) rotate(0deg); /* Adjust the values to position it correctly */
+    
+}
+
+.GreenBugTile {
+    position: absolute; 
+    z-index: 999;
+    
+    left: 26%;
+    top: 1000px;
+    transform: translateX(-50%) rotate(0deg); /* Adjust the values to position it correctly */
+    
+}
+
+.CyanFlowerTile {
+    position: absolute; 
+    z-index: 999;
+    
+    left: 33%;
+    top: 930px;
+    transform: translateX(-50%) rotate(0deg); /* Adjust the values to position it correctly */
+    
+}
+
+.NightMoonTile {
+    position: absolute; 
+    z-index: 999;
+    
+    left: 40%;
+    top: 1020px;
+    transform: translateX(-50%) rotate(0deg); /* Adjust the values to position it correctly */
+    
+}
+
+.StarfishTile {
+    position: absolute; 
+    z-index: 999;
+    
+    left: 47%;
+    top: 1100px;
+    transform: translateX(-50%) rotate(0deg); /* Adjust the values to position it correctly */
+    
+}
+
+.PinkSpiralTile {
+    position: absolute; 
+    z-index: 999;
+    
+    left: 45%;
+    top: 800px;
+    transform: translateX(-50%) rotate(0deg); /* Adjust the values to position it correctly */
+    
+}
+
+.LillyTile {
+    position: absolute; 
+    z-index: 999;
+    
+    left: 95%;
+    top: 900px;
+    transform: translateX(-50%) rotate(0deg); /* Adjust the values to position it correctly */
+    
+}
+
+.matchbox-barrier {
+  float: left;
+  position: relative;
+  width: clamp(130px, 30%, 240px);
+  aspect-ratio: 3 / 4;
+  margin: 0rem 1rem 1rem 0;
+  pointer-events: none;
+}
+
+.sticker-barrier {
+    float: left; /* This makes the text wrap around it */
+    
+    /* Match these to the 'covered' area of your sticker */
+    width: 60px;  
+    height: 160px; 
+    
+    /* This ensures it doesn't accidentally move the background */
+    background: transparent; 
+    
+    /* Optional: add a tiny margin to keep text from touching the sticker edge */
+    margin-left:20px;
+    margin-right: 20px; 
+    margin-bottom: 40px;
+}
+
+.sticker-barrier_1 {
+    float: right;      /* Float it to the right where the stamp is */
+    width: 30px;       /* How much of the stamp covers this box */
+    height: 180px;     /* How far down the stamp reaches */
+    background: transparent;
+    
+    /* Use margin-LEFT to push the text away from the barrier */
+    margin-left: 20px; 
+    margin-bottom: 0px;
+    
+    pointer-events: none; /* Let clicks pass through to the scrollbar */
+}
+
+.html::-webkit-scrollbar {
+    width: 60px; /* Slightly wider to accommodate the button */
+}
+.html::-webkit-scrollbar-track {
+    background: transparent; 
+}
+/* 2. The Circular Thumb */
+.html::-webkit-scrollbar-thumb {
+    background-image: url('Images/Capital letter D.jpg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    
+    /* This forces the scrollbar handle to be at least as tall as it is wide */
+    min-height: 35px; 
+    
+    /* This ensures that if the thumb stretches, it stays pill-shaped/rounded */
+    border-radius: 50px; 
+
+    /* Add a transparent border to give the button some 'breathing room' 
+       so it doesn't touch the very edge of the box */
+    border: 1px solid rgba(0,0,0,0);
+    background-clip: padding-box;
+}
+/* 1. Set the width of the scrollbar area */
+.Pinboard_top::-webkit-scrollbar {
+    width: 60px; /* Slightly wider to accommodate the button */
+}
+.Pinboard_top::-webkit-scrollbar-track {
+    background: transparent; 
+}
+/* 2. The Circular Thumb */
+.Pinboard_top::-webkit-scrollbar-thumb {
+    background-image: url('Images/Sewed button.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    
+    /* This forces the scrollbar handle to be at least as tall as it is wide */
+    min-height: 35px; 
+    
+    /* This ensures that if the thumb stretches, it stays pill-shaped/rounded */
+    border-radius: 50px; 
+
+    /* Add a transparent border to give the button some 'breathing room' 
+       so it doesn't touch the very edge of the box */
+    border: 1px solid rgba(0,0,0,0);
+    background-clip: padding-box;
+}
+/* 1. Set the width of the scrollbar area */
+.LinearP::-webkit-scrollbar {
+    width: 60px; /* Slightly wider to accommodate the button */
+}
+
+.LinearP::-webkit-scrollbar-track {
+    background: transparent; 
+}
+/* 2. The Circular Thumb */
+.LinearP::-webkit-scrollbar-thumb {
+    background-image: url('Images/Vintage flowers tile.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    
+    /* This forces the scrollbar handle to be at least as tall as it is wide */
+    min-height: 35px; 
+    
+    /* This ensures that if the thumb stretches, it stays pill-shaped/rounded */
+    border-radius: 50px; 
+
+    /* Add a transparent border to give the button some 'breathing room' 
+       so it doesn't touch the very edge of the box */
+    border: 1px solid rgba(0,0,0,0);
+    background-clip: padding-box;
+}
+
+.Pinboard_Bottom::-webkit-scrollbar {
+    width: 60px; /* Slightly wider to accommodate the button */
+}
+
+.Pinboard_Bottom::-webkit-scrollbar-track {
+    background: transparent; 
+}
+/* 2. The Circular Thumb */
+.Pinboard_Bottom::-webkit-scrollbar-thumb {
+    background-image: url('Images/Giovana Campoy.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    
+    /* This forces the scrollbar handle to be at least as tall as it is wide */
+    min-height: 35px; 
+    
+    /* This ensures that if the thumb stretches, it stays pill-shaped/rounded */
+    border-radius: 50px; 
+
+    /* Add a transparent border to give the button some 'breathing room' 
+       so it doesn't touch the very edge of the box */
+    border: 1px solid rgba(0,0,0,0);
+    background-clip: padding-box;
+}
+/* 1. Set the width of the scrollbar area */
+.BurntP::-webkit-scrollbar {
+    width: 60px; /* Slightly wider to accommodate the button */
+}
+
+.BurntP::-webkit-scrollbar-track {
+    background: transparent; 
+}
+/* 2. The Circular Thumb */
+.BurntP::-webkit-scrollbar-thumb {
+    background-image: url('Images/Button.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    
+    /* This forces the scrollbar handle to be at least as tall as it is wide */
+    min-height: 35px; 
+    
+    /* This ensures that if the thumb stretches, it stays pill-shaped/rounded */
+    border-radius: 50px; 
+
+    /* Add a transparent border to give the button some 'breathing room' 
+       so it doesn't touch the very edge of the box */
+    border: 1px solid rgba(0,0,0,0);
+    background-clip: padding-box;
+}
+
+.Letter::-webkit-scrollbar {
+    width: 40px; /* Slightly wider to accommodate the button */
+    transform: rotate(45deg);
+}
+
+.Letter::-webkit-scrollbar-track {
+    background: transparent; 
+    transform: rotate(45deg);
+}
+/* 2. The Circular Thumb */
+.Letter::-webkit-scrollbar-thumb {
+    background-image: url('Images/Vintage ceramic tile.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    transform: rotate(45deg);
+    /* This forces the scrollbar handle to be at least as tall as it is wide */
+    min-height: 30px; 
+    
+    /* This ensures that if the thumb stretches, it stays pill-shaped/rounded */
+    border-radius: 50px; 
+
+    /* Add a transparent border to give the button some 'breathing room' 
+       so it doesn't touch the very edge of the box */
+    border: 1px solid rgba(0,0,0,0);
+    background-clip: padding-box;
+}
+
+.Cloth::-webkit-scrollbar {
+    width: 40px; /* Slightly wider to accommodate the button */
+    transform: rotate(45deg);
+}
+
+.Cloth::-webkit-scrollbar-track {
+    background: transparent; 
+    transform: rotate(45deg);
+}
+/* 2. The Circular Thumb */
+.Cloth::-webkit-scrollbar-thumb {
+    background-image: url('Images/Bee sticker.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    transform: rotate(45deg);
+    /* This forces the scrollbar handle to be at least as tall as it is wide */
+    min-height: 30px; 
+    
+    /* This ensures that if the thumb stretches, it stays pill-shaped/rounded */
+    border-radius: 50px; 
+
+    /* Add a transparent border to give the button some 'breathing room' 
+       so it doesn't touch the very edge of the box */
+    border: 1px solid rgba(0,0,0,0);
+    background-clip: padding-box;
+}
+  </style>
+</head>
+
+<body>
+    <header>My Website</header>
+    
+   <main> <div class="parent">
+    <div class="Pinboard_top"><div class="sticker-barrier_1"></div>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nostrum fugit quod blanditiis minus, officia debitis nisi, ducimus accusamus fuga pariatur reprehenderit labore doloribus ab exercitationem alias? Sed esse tempora molestias.</div>
+    <div class="LinearP"><div class="sticker-barrier"></div>Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati numquam, esse ratione magnam ea odit commodi autem debitis minus nulla harum quas. Earum nulla atque temporibus consequuntur sed enim eius! Lorem ipsum dolor sit amet consectetur adipisicing elit. Dicta, tenetur culpa labore, deserunt cupiditate nam odit, voluptates delectus quos eos quae ea. Iusto rerum quas, maxime perferendis accusantium laudantium distinctio? Lorem ipsum dolor sit amet consectetur adipisicing elit. Rerum eaque tempora, autem, voluptas velit assumenda, similique voluptatem a neque labore <div class="matchbox-barrier"><img src="Images/matchboxes.png" alt="Matchboxes.png" class="Matchboxes"></div>vel consequuntur architecto quasi. Perferendis enim exercitationem aliquid consequatur? Veniam.</div>
+    <div class="Pinboard_Bottom">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Earum voluptates accusantium obcaecati incidunt, natus autem voluptas animi illo, error nostrum explicabo maiores eveniet accusamus exercitationem modi nemo ab? Reiciendis, ab.</div>
+    <div class="BurntP"><p class="PaperContent">Lorem ipsum dolor sit amet consectetur adipisicing elit. Ex laudantium veritatis minima modi quis sequi aut voluptatem eligendi quia iusto perspiciatis blanditiis vitae ipsam deserunt aperiam, voluptate eveniet ipsa nihil.</p></div>
+    <div class="Letter">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Dolorem iste nulla impedit animi incidunt vitae cum, culpa saepe iure rem necessitatibus, autem accusamus eos, praesentium possimus ab ad deleniti beatae.</div>
+    <div class="Cloth">Lorem ipsum dolor sit amet consectetur adipisicing elit. Vel quo, non odio eaque nemo harum ipsam dolor ipsum impedit? In quasi commodi neque alias ab nulla quia libero possimus dolorem.</div>
+    <img src="Images/Apple stamp.jpg" alt="Apple Stamp.png" class="AppleStamp">
+    <img src="Images/Clock.png" alt="Clock.png" class="Clock">
+    <img src="Images/Vintage 1 flower tile.png" alt="Vintage 1 flower tile.png" class="Vintage1FlowerTile">
+    <img src="Images/Orange tile.png" alt="Orange tile.png" class="OrangeTile">
+    <img src="Images/Sun tile.jpg" alt="Sun tile.jpg" class="SunTile">
+    <img src="Images/Green Bug tile.png" alt="Green Bug tile.png" class="GreenBugTile">
+    <img src="Images/Cyan flower tile.png" alt="Cyan flower tile.png" class="CyanFlowerTile">
+    <img src="Images/Night Moon tile.jpg" alt="Night Moon tile.png" class="NightMoonTile">
+    <img src="Images/Starfish tile.png" alt="Starfish tile.png" class="StarfishTile">
+    <img src="Images/Pink spiral tile.jpg" alt="Pink spiral tile.png" class="PinkSpiralTile">
+    <img src="Images/Lilly tile.png" alt="Lilly tile.png" class="LillyTile">
+
+</div>
+    
+    </main>
+
+    <footer><sub>This was created by Dmytro! Hi there!</sub></footer>
+    </body>
+</html>
